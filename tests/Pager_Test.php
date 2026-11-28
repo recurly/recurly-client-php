@@ -115,9 +115,9 @@ final class PagerTest extends RecurlyTestCase
     {
         $this->pager->rewind(); // Loads first page (2 items)
         $response_one = $this->pager->getResponse();
-        $this->pager->current(); // Steps page cursor
+        $this->pager->next(); // Steps page cursor
         $this->assertSame($response_one, $this->pager->getResponse());
-        $this->pager->current(); // Steps page cursor
+        $this->pager->next(); // Steps page cursor
         $this->pager->valid(); // Page one complete so page two is requested
         $response_two = $this->pager->getResponse();
         $this->assertNotSame($response_one, $response_two);
@@ -145,5 +145,37 @@ final class PagerTest extends RecurlyTestCase
             $count++;
         }
         $this->assertEquals(6, $count);
+    }
+
+    public function testIterationWithKeys(): void
+    {
+        $names = [];
+        foreach($this->pager as $key => $resource) {
+            $names[$key] = $resource->getName();
+        }
+        $this->assertSame(
+            [0 => 'resource one', 1 => 'resource two', 2 => 'resource three'],
+            $names
+        );
+    }
+
+    public function testIteratorToArray(): void
+    {
+        $resources = iterator_to_array($this->pager);
+        $this->assertSame([0, 1, 2], array_keys($resources));
+        $this->assertContainsOnlyInstancesOf(\Recurly\Resources\TestResource::class, $resources);
+    }
+
+    public function testCurrentDoesNotAdvance(): void
+    {
+        $this->pager->rewind();
+        $this->assertTrue($this->pager->valid());
+        $first = $this->pager->current();
+        $this->assertSame($first, $this->pager->current());
+        $this->assertSame(0, $this->pager->key());
+        $this->pager->next();
+        $this->assertTrue($this->pager->valid());
+        $this->assertNotSame($first, $this->pager->current());
+        $this->assertSame(1, $this->pager->key());
     }
 }
