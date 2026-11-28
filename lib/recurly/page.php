@@ -84,7 +84,17 @@ class Page extends \Recurly\RecurlyResource
      */
     public function current(): \Recurly\RecurlyResource
     {
-        return $this->_data[$this->_cursor++];
+        return $this->_data[$this->_cursor];
+    }
+
+    /**
+     * Moves the cursor of the page to the next resource.
+     * 
+     * @return void
+     */
+    public function next(): void
+    {
+        $this->_cursor++;
     }
 
     /**

@@ -55,6 +55,8 @@ final class PageTest extends RecurlyTestCase
     public function testCursorUpdate(): void
     {
         $this->assertInstanceOf(\Recurly\Resources\TestResource::class, $this->page_one->current());
+        $this->assertTrue($this->page_one->valid());
+        $this->page_one->next();
         $this->assertFalse($this->page_one->valid());
     }
 }
