@@ -148,7 +148,15 @@ abstract class BaseClient
      */
     public function nextPage(string $path, array $options = []): \Recurly\Page
     {
-        return $this->makeRequest('GET', $path, [], $options);
+        $resource = $this->makeRequest('GET', $path, [], $options);
+        if ($resource instanceof \Recurly\EmptyResource) {
+            return \Recurly\Page::fromResponse($resource->getResponse(), (object) [
+                'object' => 'list',
+                'data' => [],
+                'has_more' => false
+            ]);
+        }
+        return $resource;
     }
 
     /**
