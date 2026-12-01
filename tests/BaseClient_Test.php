@@ -144,6 +144,21 @@ final class BaseClientTest extends RecurlyTestCase
         $this->assertEquals($count, 1);
     }
 
+    public function testListResources204(): void
+    {
+        $url = "https://v3.recurly.com/resources";
+        $this->client->addScenario("GET", $url, NULL, "", "204 No Content", [
+            "X-Request-Id" => "empty-page-request"
+        ]);
+
+        $resources = $this->client->listResources();
+        $resources->rewind();
+
+        $this->assertFalse($resources->valid());
+        $this->assertSame(204, $resources->getResponse()->getStatusCode());
+        $this->assertSame("empty-page-request", $resources->getResponse()->getRequestId());
+    }
+
     public function testListResourcesWithParams200(): void
     {
         $url = "https://v3.recurly.com/resources?limit=1";
