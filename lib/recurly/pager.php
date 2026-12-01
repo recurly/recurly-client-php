@@ -144,6 +144,7 @@ class Pager implements \Iterator
     private function _loadNextPage(): void
     {
         $next_page = $this->_current_page->getNext();
-        $this->_current_page = $this->_client->nextPage($next_page);
+        $options = array_intersect_key($this->_options, ['headers' => true]);
+        $this->_current_page = $this->_client->nextPage($next_page, $options);
     }
 }
