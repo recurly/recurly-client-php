@@ -14,9 +14,11 @@ class CouponRedemptionMini extends RecurlyResource
 {
     private $_coupon;
     private $_created_at;
+    private $_discount_period_ends_at;
     private $_discounted;
     private $_id;
     private $_object;
+    private $_remaining_discount;
     private $_remaining_duration;
     private $_state;
 
@@ -68,6 +70,29 @@ class CouponRedemptionMini extends RecurlyResource
     public function setCreatedAt(string $created_at): void
     {
         $this->_created_at = $created_at;
+    }
+
+    /**
+    * Getter method for the discount_period_ends_at attribute.
+    * The end of the current discount period for a draw_down application mode coupon with a time-limited duration. Null when the coupon does not use the draw_down application mode with a time-limited duration.
+    *
+    * @return ?string
+    */
+    public function getDiscountPeriodEndsAt(): ?string
+    {
+        return $this->_discount_period_ends_at;
+    }
+
+    /**
+    * Setter method for the discount_period_ends_at attribute.
+    *
+    * @param string $discount_period_ends_at
+    *
+    * @return void
+    */
+    public function setDiscountPeriodEndsAt(string $discount_period_ends_at): void
+    {
+        $this->_discount_period_ends_at = $discount_period_ends_at;
     }
 
     /**
@@ -137,6 +162,29 @@ class CouponRedemptionMini extends RecurlyResource
     public function setObject(string $object): void
     {
         $this->_object = $object;
+    }
+
+    /**
+    * Getter method for the remaining_discount attribute.
+    * The remaining discount budget of a draw_down application mode coupon, formatted with the currency. Null when the coupon does not use the draw_down application mode or its budget resets each billing period.
+    *
+    * @return ?float
+    */
+    public function getRemainingDiscount(): ?float
+    {
+        return $this->_remaining_discount;
+    }
+
+    /**
+    * Setter method for the remaining_discount attribute.
+    *
+    * @param float $remaining_discount
+    *
+    * @return void
+    */
+    public function setRemainingDiscount(float $remaining_discount): void
+    {
+        $this->_remaining_discount = $remaining_discount;
     }
 
     /**
