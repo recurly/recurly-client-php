@@ -8,6 +8,7 @@ class Pager implements \Iterator
     private $_path;
     private $_options;
     private $_current_page;
+    private $_position = 0;
 
     /**
      * Constructor
@@ -84,6 +85,7 @@ class Pager implements \Iterator
      */
     public function rewind(): void
     {
+        $this->_position = 0;
         $this->_current_page = $this->_client->nextPage(
             $this->_path,
             $this->_options
@@ -102,25 +104,26 @@ class Pager implements \Iterator
 
     /**
      * Implementation of the Iterator interfaces `key` method.
-     * Will return NULL for every iteration.
+     * Returns the zero-based position of the current resource across all pages.
      * 
-     * @return             mixed
-     * @codeCoverageIgnore
+     * @return int
      */
-    public function key(): mixed
+    #[\ReturnTypeWillChange]
+    public function key()
     {
-        //NOOP
+        return $this->_position;
     }
 
     /**
      * Implementation of the Iterator interfaces `next` method.
+     * Moves the cursor of the current page forward.
      * 
-     * @return             void
-     * @codeCoverageIgnore
+     * @return void
      */
     public function next(): void
     {
-        //NOOP
+        $this->_current_page->next();
+        $this->_position++;
     }
 
     /**
