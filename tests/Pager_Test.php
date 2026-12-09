@@ -123,6 +123,39 @@ final class PagerTest extends RecurlyTestCase
         $this->assertNotSame($response_one, $response_two);
     }
 
+    public function testContinuationPreservesCustomHeaders(): void
+    {
+        $headers = ['X-Request-Source' => 'billing'];
+        $first_page = '{"object":"list","has_more":true,"next":"/resources?cursor=abc","data":[{"object":"test_resource","name":"resource one"}]}';
+        $second_page = '{"object":"list","has_more":false,"next":null,"data":[{"object":"test_resource","name":"resource two"}]}';
+        $this->client->addScenario(
+            'GET',
+            'https://v3.recurly.com/resources?limit=1',
+            null,
+            $first_page,
+            '200 OK',
+            [],
+            $headers
+        );
+
+        $pager = $this->client->listResources(['params' => ['limit' => 1], 'headers' => $headers]);
+        $pager->rewind();
+        $pager->current();
+
+        $this->client->clearScenarios();
+        $this->client->addScenario(
+            'GET',
+            'https://v3.recurly.com/resources?cursor=abc',
+            null,
+            $second_page,
+            '200 OK',
+            [],
+            $headers
+        );
+
+        $this->assertTrue($pager->valid());
+    }
+
     public function testIteration(): void
     {
         $count = 0;
