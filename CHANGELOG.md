@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.83.0](https://github.com/recurly/recurly-client-php/tree/4.83.0) (2026-12-09)
+
+[Full Changelog](https://github.com/recurly/recurly-client-php/compare/4.82.0...4.83.0)
+
+
+**Merged Pull Requests**
+
+- Generated Latest Changes for v2021-02-25 [#880](https://github.com/recurly/recurly-client-php/pull/880) ([recurly-integrations](https://github.com/recurly-integrations))
+- fix(pager): preserve custom headers on continuation requests [#879](https://github.com/recurly/recurly-client-php/pull/879) ([pcbeingused33](https://github.com/pcbeingused33))
+
+
+
 ## [4.82.0](https://github.com/recurly/recurly-client-php/tree/4.82.0) (2026-10-30)
 
 [Full Changelog](https://github.com/recurly/recurly-client-php/compare/4.81.0...4.82.0)
