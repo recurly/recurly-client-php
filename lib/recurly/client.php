@@ -3669,7 +3669,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
     /**
      * Fetch a dunning campaign
      *
-     * @param string $dunning_campaign_id Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+     * @param string $dunning_campaign_id Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
      * @param array  $options             Associative array of optional parameters
      *
      * @return \Recurly\Resources\DunningCampaign Settings for a dunning campaign.
@@ -3684,7 +3684,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
     /**
      * Update a dunning campaign
      *
-     * @param string $dunning_campaign_id Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+     * @param string $dunning_campaign_id Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
      * @param array  $body                The body of the request.
      * @param array  $options             Associative array of optional parameters
      *
@@ -3700,7 +3700,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
     /**
      * Deactivate a dunning campaign
      *
-     * @param string $dunning_campaign_id Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+     * @param string $dunning_campaign_id Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
      * @param array  $options             Associative array of optional parameters
      *
      * @return \Recurly\Resources\DunningCampaign The deactivated dunning campaign.
@@ -3729,7 +3729,7 @@ endpoint to obtain only the newly generated `UniqueCouponCodes`.
     /**
      * Assign a dunning campaign to multiple plans
      *
-     * @param string $dunning_campaign_id Dunning Campaign ID, e.g. `e28zov4fw0v2`.
+     * @param string $dunning_campaign_id Dunning Campaign ID or code. For ID no prefix is used e.g. `e28zov4fw0v2`. For code use prefix `code-`, e.g. `code-bob`.
      * @param array  $body                The body of the request.
      * @param array  $options             Associative array of optional parameters
      *

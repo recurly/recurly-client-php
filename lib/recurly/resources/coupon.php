@@ -19,6 +19,8 @@ class Coupon extends RecurlyResource
     private $_coupon_type;
     private $_created_at;
     private $_discount;
+    private $_discount_application_mode;
+    private $_discount_periods;
     private $_duration;
     private $_expired_at;
     private $_free_trial_amount;
@@ -213,6 +215,52 @@ property and one of the following properties: `percent`, `fixed`, `trial`.
     public function setDiscount(\Recurly\Resources\CouponDiscount $discount): void
     {
         $this->_discount = $discount;
+    }
+
+    /**
+    * Getter method for the discount_application_mode attribute.
+    * How the discount applies over the life of a redemption.
+    *
+    * @return ?string
+    */
+    public function getDiscountApplicationMode(): ?string
+    {
+        return $this->_discount_application_mode;
+    }
+
+    /**
+    * Setter method for the discount_application_mode attribute.
+    *
+    * @param string $discount_application_mode
+    *
+    * @return void
+    */
+    public function setDiscountApplicationMode(string $discount_application_mode): void
+    {
+        $this->_discount_application_mode = $discount_application_mode;
+    }
+
+    /**
+    * Getter method for the discount_periods attribute.
+    * Number of discount periods for draw-down application mode with a time-limited duration. Required when discount_application_mode is draw_down and the duration is temporal. Minimum 1, maximum 9999.
+    *
+    * @return ?int
+    */
+    public function getDiscountPeriods(): ?int
+    {
+        return $this->_discount_periods;
+    }
+
+    /**
+    * Setter method for the discount_periods attribute.
+    *
+    * @param int $discount_periods
+    *
+    * @return void
+    */
+    public function setDiscountPeriods(int $discount_periods): void
+    {
+        $this->_discount_periods = $discount_periods;
     }
 
     /**
