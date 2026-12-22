@@ -245,7 +245,7 @@ abstract class BaseClient
             array_keys($arr),
             array_map(
                 function ($value) {
-                    if ($value instanceof \DateTime) {
+                    if ($value instanceof \DateTimeInterface) {
                         return $value->format(\DateTime::ISO8601);
                     }
                     // Recursively check nested arrays

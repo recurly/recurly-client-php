@@ -203,6 +203,50 @@ final class BaseClientTest extends RecurlyTestCase
         $this->assertEquals($count, 1);
     }
 
+    public function testFormatsDateTimeImmutableBodyParameters(): void
+    {
+        $dateTime = new DateTimeImmutable("2020-01-01 00:00:00");
+
+        $url = "https://v3.recurly.com/resources/";
+        $result = '{"id": "created", "object": "test_resource", "name": "valid"}';
+        $body = [ "date_time" => $dateTime->format(\DateTimeInterface::ISO8601) ];
+        $this->client->addScenario("POST", $url, json_encode($body), $result, "201 Created");
+        $resource = $this->client->createResource([ "date_time" => $dateTime ]);
+        $this->assertEquals($resource->getId(), "created");
+    }
+
+    public function testFormatsNestedDateTimeImmutableBodyParameters(): void
+    {
+        $dateTime = new DateTimeImmutable("2020-01-01 00:00:00");
+
+        $url = "https://v3.recurly.com/resources/";
+        $result = '{"id": "created", "object": "test_resource", "name": "valid"}';
+        $body = [
+            "nested" => [
+                "date_time" => $dateTime->format(\DateTimeInterface::ISO8601)
+            ]
+        ];
+        $this->client->addScenario("POST", $url, json_encode($body), $result, "201 Created");
+        $resource = $this->client->createResource([ "nested" => [ "date_time" => $dateTime ] ]);
+        $this->assertEquals($resource->getId(), "created");
+    }
+
+    public function testFormatsDateTimeImmutableQueryParameters(): void
+    {
+        $beginTime = new DateTimeImmutable("2020-01-01 00:00:00");
+        $url = "https://v3.recurly.com/resources?begin_time=" . urlencode($beginTime->format(\DateTimeInterface::ISO8601));
+        $result = '{ "object": "list", "has_more": false, "next": null, "data": [{"id": "iexist", "object": "test_resource", "name": "newname"}]}';
+        $this->client->addScenario("GET", $url, NULL, $result, "200 OK");
+
+        $resources = $this->client->listResources([ 'params' => [ 'begin_time' => $beginTime ] ]);
+        $count = 0;
+        foreach($resources as $resource) {
+            $count = $count + 1;
+            $this->assertEquals($resource->getId(), "iexist");
+        }
+        $this->assertEquals($count, 1);
+    }
+
     public function testValidOptions(): void
     {
         $url = "https://v3.recurly.com/resources/iexist?param-1=Param+1";
